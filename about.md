@@ -1,4 +1,4 @@
-# Ambient Icons
+# Ambient Icons Restored
 
 Change the color of your icons based on the current color of the screen or background like <cr>YouTube</c> Ambient Mode.
 
@@ -11,6 +11,7 @@ Player flash option was **REMOVED** for now. Use 0ms update time for similar res
 - Ported to Android (<cy>opaque colors</c> issue - for some reason colors aren't like in PC)
 - Ported to MacOS (thanks [Ery](https://github.com/RayDeeUx) and [Jasmine](https://github.com/hiimjasmine00))
 - Ambient mode for main color, secondary color, dual color, wave trail and glow
+- Optional fades between sampled colors, using the configured update interval
 
 Color pickers:
 
@@ -26,8 +27,3 @@ Color pickers:
 
 - [Bluesky](https://bsky.app/profile/dasshu.dev)
 - [Discord](https://discord.gg/CSX3RW7FXq)
-
-## Upcoming
-
-- ~~Invert Colors~~
-- Ambient Change (smooth fade between colors)

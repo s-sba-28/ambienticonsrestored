@@ -41,6 +41,7 @@ public:
 	static inline bool changeMethodWhenBlack;
 	
 	static inline int updateTime;
+	static inline bool fadeColorChange;
 	
 	static inline CCPoint renderPosition;
 	
@@ -102,6 +103,7 @@ public:
 
 		changeMethodWhenBlack = Mod::get()->getSettingValue<bool>("change-to-screen-picker");
 		updateTime = Mod::get()->getSettingValue<int64_t>("update-time");
+		fadeColorChange = Mod::get()->getSettingValue<bool>("fade-color-change");
 
 		renderPosition = CCPoint{
 			static_cast<float>(Mod::get()->getSettingValue<double>("render-x-pos")),

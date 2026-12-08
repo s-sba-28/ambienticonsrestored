@@ -27,6 +27,7 @@ struct AmbientGJBGL : Modify<AmbientGJBGL, GJBaseGameLayer> {
 			schedule_selector(AmbientColor::onChange),
 			static_cast<float>(Settings::updateTime) / 1000
 		);
+		ambient->schedule(schedule_selector(AmbientColor::onFade), 0.f);
 		ambient->onEnter();
 
 		return true;

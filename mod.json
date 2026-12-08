@@ -1,15 +1,15 @@
 {
-	"geode": "6.0.0-beta.1",
+	"geode": ">=6.1.0",
 	"gd": {
 		"win": "2.2091",
 		"android": "2.2091",
 		"mac": "2.2091",
 		"ios": "2.2091"
 	},
-	"version": "2.1.3",
-	"id": "terma.ambienticons",
-	"name": "Ambient Icons",
-	"developer": "Terma",
+	"version": "2.1.4",
+	"id": "notarandomguy.ambienticonsrestored",
+	"name": "Ambient Icons Restored",
+	"developer": "Terma, NotaRandomGuy",
 	"description": "Syncs the color of your icons with the level.",
 	"tags": ["customization"],
 	"settings": {
@@ -83,6 +83,12 @@
 				"arrows": false,
 				"slider-step": 10
 			}
+		},
+		"fade-color-change": {
+			"name": "Fade color changes",
+			"description": "Fade between colors over the update interval.",
+			"type": "bool",
+			"default": true
 		},
 		"render-x-pos": {
 			"name": "Set X",

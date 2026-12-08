@@ -1,10 +1,12 @@
-# AmbientIcons
+# Ambient Icons Restored
 
 <img src="logo.png" alt="Logo of the mod" width=110 align="right">
 
-[![Mod Version](https://api.geode-sdk.org/v1/mods/terma.ambienticons/status_badge?stat=version)](https://geode-sdk.org/mods/terma.ambienticons) [![Geode Version](https://api.geode-sdk.org/v1/mods/terma.ambienticons/status_badge?stat=geode_version)](https://geode-sdk.org/install) [![GD Version](https://api.geode-sdk.org/v1/mods/terma.ambienticons/status_badge?stat=gd_version)](https://geometrydash.com/games) [![Downloads](https://api.geode-sdk.org/v1/mods/terma.ambienticons/status_badge?stat=downloads)](https://geode-sdk.org/mods/terma.ambienticons)
+[![Mod Version](https://api.geode-sdk.org/v1/mods/notarandomguy.ambienticonsrestored/status_badge?stat=version)](https://geode-sdk.org/mods/notarandomguy.ambienticonsrestored) [![Geode Version](https://api.geode-sdk.org/v1/mods/notarandomguy.ambienticonsrestored/status_badge?stat=geode_version)](https://geode-sdk.org/install) [![GD Version](https://api.geode-sdk.org/v1/mods/notarandomguy.ambienticonsrestored/status_badge?stat=gd_version)](https://geometrydash.com/games) [![Downloads](https://api.geode-sdk.org/v1/mods/notarandomguy.ambienticonsrestored/status_badge?stat=downloads)](https://geode-sdk.org/mods/notarandomguy.ambienticonsrestored)
 
 Change the color of your icons based on the color of your screen or background.
+
+Color changes can fade over the configured update interval, and the fade can be toggled in the mod settings.
 
 ## Platforms
 
@@ -37,7 +39,6 @@ TODO: Add images
 
 - [ ] Invert colors
 - [X] Adapt to cocos timeouts
-- [ ] Smooth change between picks
+- [X] Smooth change between picks
 - [ ] Some kind of environmental glow maybe
 - [X] Rewrite ~~follow player picker~~ the whole mod
-# ambienticonsrestored

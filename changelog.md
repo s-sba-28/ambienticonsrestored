@@ -1,5 +1,10 @@
 # Ambient Icons Changelog
 
+## v2.1.4 - Geode 6.1 compatibility
+- <cy>Updated</c> Geode requirement to 6.1.0 or newer
+- <cy>Added</c> optional color fades over the configured update interval
+- <cy>Fixed</c> iOS linking for player glow color updates
+
 ## v2.1.3 - Standalone update
 - <cy>Removed</c> the Node IDs dependency
 - <cy>Updated</c> background picking to use the native game-layer background

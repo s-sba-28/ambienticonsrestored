@@ -1,5 +1,19 @@
 #include "AmbientColor.hpp"
 
+#include <algorithm>
+
+static ColorWrapper interpolateColor(ColorWrapper const& from, ColorWrapper const& to, float progress) {
+	auto interpolateChannel = [progress](GLubyte start, GLubyte end) {
+		return static_cast<GLubyte>(static_cast<float>(start) + (static_cast<float>(end) - start) * progress + 0.5f);
+	};
+
+	return ColorWrapper(
+		interpolateChannel(from.r, to.r),
+		interpolateChannel(from.g, to.g),
+		interpolateChannel(from.b, to.b)
+	);
+}
+
 void AmbientColor::onChange(float dt) {
 	auto layer = m_layer.lock();
 
@@ -23,8 +37,57 @@ void AmbientColor::onChange(float dt) {
 		p2Color = invertedColor;
 	}
 
-	setIconColor(p1Color, layer->m_player1);
-	setIconColor(p2Color, layer->m_player2, true);
+	if (m_hasColor && p1Color == m_targetP1Color && p2Color == m_targetP2Color) {
+		if (!m_isFading) {
+			setIconColor(m_currentP1Color, layer->m_player1);
+			setIconColor(m_currentP2Color, layer->m_player2, true);
+		}
+		return;
+	}
+
+	m_targetP1Color = p1Color;
+	m_targetP2Color = p2Color;
+
+	if (!m_hasColor || !Settings::fadeColorChange || Settings::updateTime < 1) {
+		m_currentP1Color = p1Color;
+		m_currentP2Color = p2Color;
+		m_isFading = false;
+		m_hasColor = true;
+		setIconColor(m_currentP1Color, layer->m_player1);
+		setIconColor(m_currentP2Color, layer->m_player2, true);
+		return;
+	}
+
+	m_startP1Color = m_currentP1Color;
+	m_startP2Color = m_currentP2Color;
+	m_fadeElapsed = 0.f;
+	m_fadeDuration = static_cast<float>(Settings::updateTime) / 1000.f;
+	m_isFading = true;
+}
+
+void AmbientColor::onFade(float dt) {
+	if (!m_isFading)
+		return;
+
+	auto layer = m_layer.lock();
+	if (!layer) {
+		m_isFading = false;
+		return;
+	}
+
+	m_fadeElapsed = std::min(m_fadeElapsed + dt, m_fadeDuration);
+	auto progress = m_fadeElapsed / m_fadeDuration;
+	m_currentP1Color = interpolateColor(m_startP1Color, m_targetP1Color, progress);
+	m_currentP2Color = interpolateColor(m_startP2Color, m_targetP2Color, progress);
+
+	if (progress >= 1.f) {
+		m_currentP1Color = m_targetP1Color;
+		m_currentP2Color = m_targetP2Color;
+		m_isFading = false;
+	}
+
+	setIconColor(m_currentP1Color, layer->m_player1);
+	setIconColor(m_currentP2Color, layer->m_player2, true);
 }
 
 ColorWrapper AmbientColor::getRenderColor(GJBaseGameLayer* layer, CCSprite* bgSprite, Settings::ColorPicker picker) {

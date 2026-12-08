@@ -29,6 +29,16 @@ private:
 	CCSprite* m_renderPositionSprite = nullptr;
 
 	CCPoint m_pickPos;
+	ColorWrapper m_currentP1Color{0, 0, 0};
+	ColorWrapper m_currentP2Color{0, 0, 0};
+	ColorWrapper m_startP1Color{0, 0, 0};
+	ColorWrapper m_startP2Color{0, 0, 0};
+	ColorWrapper m_targetP1Color{0, 0, 0};
+	ColorWrapper m_targetP2Color{0, 0, 0};
+	float m_fadeElapsed = 0.f;
+	float m_fadeDuration = 0.f;
+	bool m_hasColor = false;
+	bool m_isFading = false;
 
 	// PlayerObject* m_player1;
 	// PlayerObject* m_player2;
@@ -48,6 +58,7 @@ public:
 	}
 
 	void onChange(float dt);
+	void onFade(float dt);
 	ColorWrapper getScreenColor(GJBaseGameLayer* layer);
 	void setIconColor(ColorWrapper color, PlayerObject* player, bool isP2 = false);
 };
